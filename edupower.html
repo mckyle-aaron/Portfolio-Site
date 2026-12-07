@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPower AI Tutor — Case Study · Mckyle Arjoon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a08;
+    --white: #f5f3ee;
+    --green: #2f9a6c;
+    --green-dim: #1f7350;
+    --green-pale: #e4f3ea;
+    --gray-100: #f0ede6;
+    --gray-200: #dbd8d0;
+    --gray-400: #8f8d85;
+    --gray-600: #5a5850;
+    --body: 'DM Sans', sans-serif;
+    --display: 'Syne', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    background: var(--white);
+    color: var(--black);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(245,243,238,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 48px;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--display);
+    font-weight: 800; font-size: 18px;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--green); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-family: var(--display);
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--gray-600); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--black); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--black);
+    color: var(--white);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 120px 80px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(47,154,108,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(47,154,108,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(47,154,108,0.16) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-family: var(--display);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: #6cc79b;
+    border: 1px solid rgba(108,199,155,0.4);
+    display: inline-block; padding: 6px 14px;
+    margin-bottom: 32px; width: fit-content;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(52px, 8vw, 110px);
+    font-weight: 800; line-height: 0.92;
+    letter-spacing: -0.04em;
+    max-width: 960px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+  .hero h1 em { color: #6cc79b; font-style: normal; }
+  .hero-sub {
+    font-size: 18px; font-weight: 300;
+    color: rgba(245,243,238,0.65);
+    max-width: 600px; line-height: 1.6;
+    margin-bottom: 56px;
+    position: relative;
+  }
+  .hero-stats {
+    display: flex; gap: 48px;
+    border-top: 1px solid rgba(245,243,238,0.12);
+    padding-top: 40px;
+    position: relative;
+  }
+  .hero-stat-val {
+    font-family: var(--display);
+    font-size: 36px; font-weight: 700;
+    color: #6cc79b;
+    letter-spacing: -0.03em;
+  }
+  .hero-stat-label {
+    font-size: 13px; color: rgba(245,243,238,0.5);
+    margin-top: 4px; letter-spacing: 0.02em;
+    max-width: 22ch;
+  }
+
+  /* SECTION SYSTEM */
+  section { padding: 100px 80px; }
+  .section-tag {
+    font-family: var(--display);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--green-dim);
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-family: var(--display);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+    max-width: 22ch;
+  }
+  .section-intro {
+    font-size: 18px; font-weight: 300;
+    color: var(--gray-600);
+    max-width: 640px; line-height: 1.7;
+    margin-bottom: 64px;
+  }
+
+  /* PROBLEM */
+  .problem { background: var(--gray-100); }
+  .problem-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; background: var(--gray-200);
+    border: 1px solid var(--gray-200);
+  }
+  .problem-card { background: var(--white); padding: 40px; }
+  .problem-card h3 {
+    font-family: var(--display);
+    font-size: 20px; font-weight: 600;
+    margin-bottom: 12px; letter-spacing: -0.02em;
+  }
+  .problem-card p { color: var(--gray-600); font-size: 15px; line-height: 1.7; }
+  .problem-num {
+    font-family: var(--display);
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--green-dim);
+    margin-bottom: 12px;
+  }
+
+  /* LAYERS */
+  .layers { background: var(--white); }
+  .layer-stack { display: flex; flex-direction: column; gap: 2px; }
+  .layer {
+    display: grid; grid-template-columns: 220px 1fr;
+    background: var(--gray-100);
+    border-left: 3px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .layer:hover { border-left-color: var(--green); background: var(--green-pale); }
+  .layer-num {
+    padding: 36px 40px;
+    border-right: 1px solid var(--gray-200);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .layer-num-val {
+    font-family: var(--display);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--green-dim); margin-bottom: 8px;
+  }
+  .layer-num h3 {
+    font-family: var(--display);
+    font-size: 18px; font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .layer-body { padding: 36px 48px; }
+  .layer-body p { color: var(--gray-600); font-size: 15px; line-height: 1.75; }
+  .layer-body ul { margin-top: 16px; padding-left: 0; list-style: none; }
+  .layer-body ul li {
+    font-size: 14px; color: var(--gray-600);
+    padding: 4px 0 4px 20px; position: relative;
+  }
+  .layer-body ul li::before {
+    content: ''; position: absolute; left: 0; top: 12px;
+    width: 6px; height: 6px;
+    background: var(--green); border-radius: 50%;
+  }
+
+  /* INTEGRITY (dark) */
+  .integrity { background: var(--black); color: var(--white); }
+  .integrity .section-tag { color: #6cc79b; }
+  .integrity h2 { color: var(--white); }
+  .integrity .section-intro { color: rgba(245,243,238,0.6); }
+  .channels {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: rgba(245,243,238,0.08);
+  }
+  .channel {
+    background: var(--black);
+    padding: 48px 40px;
+    border-top: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .channel:hover { border-top-color: #6cc79b; }
+  .channel-num {
+    font-family: var(--display);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: #6cc79b; margin-bottom: 20px;
+  }
+  .channel h3 {
+    font-family: var(--display);
+    font-size: 22px; font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--white); margin-bottom: 16px;
+  }
+  .channel p { font-size: 14px; color: rgba(245,243,238,0.6); line-height: 1.75; }
+  .channel-spec {
+    margin-top: 24px; padding-top: 24px;
+    border-top: 1px solid rgba(245,243,238,0.08);
+    font-size: 13px; color: rgba(245,243,238,0.45);
+    font-family: var(--display); letter-spacing: 0.02em;
+  }
+
+  /* TECH SPECS */
+  .tech { background: var(--gray-100); }
+  .specs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .spec-card { background: var(--white); border: 1px solid var(--gray-200); padding: 36px; }
+  .spec-card h3 {
+    font-family: var(--display);
+    font-size: 16px; font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px; padding-bottom: 16px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .spec-row {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 14px;
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-key { color: var(--gray-600); }
+  .spec-val {
+    font-family: var(--display);
+    font-weight: 600; font-size: 13px;
+    color: var(--black); text-align: right;
+  }
+
+  /* RESULTS */
+  .results { background: var(--white); }
+  .result-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; background: var(--gray-200);
+  }
+  .result-card { background: var(--white); padding: 40px 36px; }
+  .result-card h3 {
+    font-family: var(--display);
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gray-400); margin-bottom: 16px;
+  }
+  .result-big {
+    font-family: var(--display);
+    font-size: 42px; font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--green-dim); line-height: 1;
+    margin-bottom: 12px;
+  }
+  .result-sub { font-size: 14px; color: var(--gray-600); line-height: 1.6; }
+
+  /* ROLE */
+  .role { background: var(--gray-100); }
+  .role-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; background: var(--gray-200);
+  }
+  .role-card { background: var(--white); padding: 40px 32px; }
+  .role-tag {
+    font-family: var(--display);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--green-dim); margin-bottom: 12px;
+  }
+  .role-card h3 {
+    font-family: var(--display);
+    font-size: 18px; font-weight: 700;
+    letter-spacing: -0.02em; margin-bottom: 16px;
+  }
+  .role-card ul { list-style: none; padding: 0; }
+  .role-card ul li { font-size: 14px; color: var(--gray-600); padding: 6px 0; border-bottom: 1px solid var(--gray-100); }
+  .role-card ul li:last-child { border-bottom: none; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(245,243,238,0.08);
+    padding: 48px 80px;
+    display: flex; justify-content: space-between; align-items: center; gap: 32px;
+  }
+  .footer-logo {
+    font-family: var(--display);
+    font-size: 22px; font-weight: 800;
+    color: var(--white); letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+  .footer-logo span { color: #6cc79b; }
+  footer p { font-size: 13px; color: rgba(245,243,238,0.45); max-width: 52ch; }
+  footer a.back {
+    font-family: var(--display); font-size: 13px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: rgba(245,243,238,0.7); text-decoration: none;
+    border-bottom: 1px solid rgba(245,243,238,0.2); padding-bottom: 2px;
+  }
+  footer a.back:hover { color: var(--white); border-color: var(--white); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag, .hero h1, .hero-sub, .hero-stats { animation: fadeUp 0.8s ease both; }
+  .hero h1    { animation-delay: 0.1s; }
+  .hero-sub   { animation-delay: 0.2s; }
+  .hero-stats { animation-delay: 0.3s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    section { padding: 64px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-stats { flex-wrap: wrap; gap: 28px; }
+    .problem-grid, .specs-grid, .result-grid, .role-grid, .channels { grid-template-columns: 1fr; }
+    .layer { grid-template-columns: 1fr; }
+    .layer-num { border-right: none; border-bottom: 1px solid var(--gray-200); }
+    .layer-body { padding: 28px 24px; }
+    .spec-row { flex-direction: column; gap: 2px; }
+    .spec-val { text-align: left; }
+    .result-big { font-size: 34px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">EDUPOWER AI<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#how-it-works">How it works</a></li>
+    <li><a href="#integrity">Integrity</a></li>
+    <li><a href="#technology">Technology</a></li>
+    <li><a href="#role">My role</a></li>
+    <li><a href="index.html">Portfolio</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-tag">Client project — EduPower Skills Academy · Oct 2026 – present</div>
+  <h1>A tutor that teaches,<br><em>not tells.</em></h1>
+  <p class="hero-sub">An AI tutor and digital learning platform for QCTO occupational programmes. It answers from the course's own material, guides learners to the answer instead of handing it over, and keeps assessments fair.</p>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-val">2</div>
+      <div class="hero-stat-label">Occupational programmes supported</div>
+    </div>
+    <div>
+      <div class="hero-stat-val">267 / 267</div>
+      <div class="hero-stat-label">Memo answers recovered exactly from PDF</div>
+    </div>
+    <div>
+      <div class="hero-stat-val">800+</div>
+      <div class="hero-stat-label">Learner Guide images catalogued for the tutor</div>
+    </div>
+    <div>
+      <div class="hero-stat-val">7</div>
+      <div class="hero-stat-label">Question types in the test builder</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="overview">
+  <div class="section-tag">The Brief</div>
+  <h2>A tutor learners can lean on, without leaning on it in assessments.</h2>
+  <p class="section-intro">A skills academy wanted learners to have help at any hour: someone to explain a concept, point to the right part of the course and help them revise. A general-purpose chatbot can do that, but it can also write a learner's assessment for them.</p>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="problem-num">Assessment integrity</div>
+      <h3>Answers must never leak</h3>
+      <p>Workbooks, tests and summatives decide whether a learner is found competent. The tutor has to help learners understand the work without doing it for them, even when a question is reworded to slip past it.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-num">Grounded answers</div>
+      <h3>Only the approved course material</h3>
+      <p>Explanations must come from the academy's own Learner Guides, so learners are taught what they will be assessed on, in the course's own terms, with web search only as a last resort.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-num">Real documents</div>
+      <h3>Hundreds of Word and PDF files</h3>
+      <p>Learner Guides, workbooks, memos and practical books arrive in the academy's own templates. Plain text extraction loses tables, diagrams and the tick marks that show which memo answer is right.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-num">POPIA</div>
+      <h3>Learner data stays protected</h3>
+      <p>Learner records, uploads and chats are personal information under South African law. The system has to keep them on our side, restrict who sees what, and never use them to train outside models.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="layers" id="how-it-works">
+  <div class="section-tag">The Solution</div>
+  <h2>Four layers, from document to learner.</h2>
+  <p class="section-intro">The AI hub holds everything about a course: its documents, its question banks, its tutor and its rules. The learning website loads course content and the tutor from the hub and keeps only each learner's own progress.</p>
+  <div class="layer-stack">
+
+    <div class="layer">
+      <div class="layer-num">
+        <div class="layer-num-val">Layer 01</div>
+        <h3>Document ingestion</h3>
+      </div>
+      <div class="layer-body">
+        <p>Staff upload the academy's documents and the hub extracts, classifies, chunks and embeds them. The academy's templates are parsed directly, without AI, so it costs nothing per document and is exact. A position-aware PDF reader recovers memo answers from where the marks sit on the page, which plain text extraction gets wrong.</p>
+        <ul>
+          <li>Learner Guides become lessons, with sections and topics the tutor can link to</li>
+          <li>Workbooks, memos and past papers become per-module question banks, kept staff-only</li>
+          <li>Claude vision catalogues every diagram, so the tutor can show the right one in chat</li>
+          <li>Embeddings are computed locally, so course content never leaves our servers to be indexed</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-num">
+        <div class="layer-num-val">Layer 02</div>
+        <h3>The tutor</h3>
+      </div>
+      <div class="layer-body">
+        <p>Each programme has its own tutor on Claude, with retrieval over that programme's Learner Guides. It explains, asks questions back and points the learner to the exact passage with an "Open in lesson" link, instead of giving short final answers. Facilitators can tune its instructions, and their changes reach learners immediately.</p>
+        <ul>
+          <li>Retrieval-augmented answers grounded in the course, with web search only as a last resort</li>
+          <li>Diagrams from the Learner Guide shown in chat, except those that are themselves assessment questions</li>
+          <li>Approved answers are stored and reused for reworded questions, which saves cost without making answers worse</li>
+          <li>The tutor identifies itself as an AI learning assistant and sends formal academic questions to facilitators</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-num">
+        <div class="layer-num-val">Layer 03</div>
+        <h3>The learning website</h3>
+      </div>
+      <div class="layer-body">
+        <p>Learners work through lessons, practice quizzes and workbooks, take timed tests and hand in practical and workplace modules, with the tutor beside them. Facilitators see their own course's learners and do their marking on the same site.</p>
+        <ul>
+          <li>Workbook marking: correct, part marks or incorrect, with comments, returns and redo requests</li>
+          <li>Tests and quizzes in seven question types, with server-timed attempts and auto-marking</li>
+          <li>Module tests drafted by AI from the Learner Guide, then approved by a facilitator</li>
+          <li>Practical and workplace hand-ins with Competent / Not yet competent sign-off; uploads checked by file signature</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-num">
+        <div class="layer-num-val">Layer 04</div>
+        <h3>Operations</h3>
+      </div>
+      <div class="layer-body">
+        <p>During testing the whole platform runs from one machine. A one-click launcher starts and safely stops Docker, the AI services and the website. Testers reach it through one fixed link that always forwards to the live tunnel, and an admin page shows load and health in real time.</p>
+        <ul>
+          <li>Windows launcher (Tkinter, PyInstaller) with a single start / stop for every process</li>
+          <li>Cloudflare tunnel opened on a schedule, behind a fixed link on GitHub Pages that follows it</li>
+          <li>Live traffic page: request timings, tutor reply times, CPU, memory and tunnel health</li>
+          <li>Server-requirements specification written for the client's IT team ahead of hosting</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INTEGRITY -->
+<section class="integrity" id="integrity">
+  <div class="section-tag">Core Design</div>
+  <h2>Three guards between a learner and an answer key.</h2>
+  <p class="section-intro">Telling a model "don't give answers" is not enough. A learner can reword the question, ask for "just a definition", or ask the same thing over several messages. The integrity layer works before, during and after the model replies.</p>
+  <div class="channels">
+    <div class="channel">
+      <div class="channel-num">Guard 01 · Before</div>
+      <h3>Question-bank match</h3>
+      <p>Every learner message is compared with the programme's question banks, built from past papers and workbooks. Reworded questions still match, and so do plain requests for a definition that a memo marks. Similarity scores alone weren't reliable, so a short AI check decides between the closest candidates.</p>
+      <div class="channel-spec">Local embeddings shortlist · AI judge on close candidates</div>
+    </div>
+    <div class="channel">
+      <div class="channel-num">Guard 02 · During</div>
+      <h3>Comprehension, not answers</h3>
+      <p>A matched question gets a comprehension-style passage from the Learner Guide. The answer is in there among related information, and the learner has to find it, like a comprehension extract at school. Memo answers are never sent to the model, so it cannot repeat them.</p>
+      <div class="channel-spec">Memos stay staff-only · passages come from the Learner Guide</div>
+    </div>
+    <div class="channel">
+      <div class="channel-num">Guard 03 · After</div>
+      <h3>Leak detection and locked rules</h3>
+      <p>Replies are checked against the memo answers of every close question before the learner sees them. A leak gets one rewrite, then a safe fallback. Core tutoring rules are always on, and a facilitator's custom instructions can't switch them off. The tutor never makes competency decisions and never presents practice as an official assessment.</p>
+      <div class="channel-spec">Output checks · non-overridable core rules · escalation to facilitators</div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNICAL SPECS -->
+<section class="tech" id="technology">
+  <div class="section-tag">Technical Specifications</div>
+  <h2>The stack behind it.</h2>
+  <p class="section-intro">Two applications share one repository: the AI hub, which I own, and the learning website, which my teammate leads and I extended with marking, tests and hand-ins.</p>
+  <div class="specs-grid">
+
+    <div class="spec-card">
+      <h3>AI hub</h3>
+      <div class="spec-row"><span class="spec-key">AI service</span><span class="spec-val">Python, FastAPI, background worker</span></div>
+      <div class="spec-row"><span class="spec-key">Staff hub</span><span class="spec-val">Next.js 14</span></div>
+      <div class="spec-row"><span class="spec-key">Database</span><span class="spec-val">PostgreSQL + pgvector, Alembic migrations</span></div>
+      <div class="spec-row"><span class="spec-key">Model</span><span class="spec-val">Claude (Anthropic API)</span></div>
+      <div class="spec-row"><span class="spec-key">Embeddings</span><span class="spec-val">Computed locally (fastembed)</span></div>
+      <div class="spec-row"><span class="spec-key">Deployment</span><span class="spec-val">Docker Compose</span></div>
+    </div>
+
+    <div class="spec-card">
+      <h3>Document pipeline</h3>
+      <div class="spec-row"><span class="spec-key">Formats</span><span class="spec-val">Word (.docx) and PDF</span></div>
+      <div class="spec-row"><span class="spec-key">Template parsing</span><span class="spec-val">Rule-based, no AI cost</span></div>
+      <div class="spec-row"><span class="spec-key">Memo PDFs</span><span class="spec-val">Position-aware block reader</span></div>
+      <div class="spec-row"><span class="spec-key">Images</span><span class="spec-val">Claude vision catalogue, about US$0.20 for 800+</span></div>
+      <div class="spec-row"><span class="spec-key">Outputs</span><span class="spec-val">Lessons, question banks, practice quizzes</span></div>
+    </div>
+
+    <div class="spec-card">
+      <h3>Learning website</h3>
+      <div class="spec-row"><span class="spec-key">Frontend</span><span class="spec-val">React, Vite</span></div>
+      <div class="spec-row"><span class="spec-key">Server</span><span class="spec-val">Node.js</span></div>
+      <div class="spec-row"><span class="spec-key">Roles</span><span class="spec-val">Learner, facilitator, admin</span></div>
+      <div class="spec-row"><span class="spec-key">Assessments</span><span class="spec-val">Server-timed, auto- and hand-marked</span></div>
+      <div class="spec-row"><span class="spec-key">Answers</span><span class="spec-val">Marked on the server, never sent to the browser</span></div>
+    </div>
+
+    <div class="spec-card">
+      <h3>Security and operations</h3>
+      <div class="spec-row"><span class="spec-key">Data protection</span><span class="spec-val">POPIA operator obligations</span></div>
+      <div class="spec-row"><span class="spec-key">Staff access</span><span class="spec-val">Scoped to each facilitator's own course</span></div>
+      <div class="spec-row"><span class="spec-key">Audit</span><span class="spec-val">Staff actions logged in the hub</span></div>
+      <div class="spec-row"><span class="spec-key">Uploads</span><span class="spec-val">File-signature checks, size limits</span></div>
+      <div class="spec-row"><span class="spec-key">Remote testing</span><span class="spec-val">Cloudflare tunnel + GitHub Pages redirect</span></div>
+      <div class="spec-row"><span class="spec-key">Launcher</span><span class="spec-val">Tkinter, PyInstaller (Windows)</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results">
+  <div class="section-tag">Outcomes So Far</div>
+  <h2>What the engineering bought.</h2>
+  <p class="section-intro">The platform is in user testing with the academy ahead of hosting on their own server.</p>
+  <div class="result-grid">
+    <div class="result-card">
+      <h3>Exact memo answers</h3>
+      <div class="result-big">267 / 267</div>
+      <div class="result-sub">Memo answers read correctly from PDFs where some Word copies were empty and plain text extraction gave the wrong option.</div>
+    </div>
+    <div class="result-card">
+      <h3>Visual catalogue</h3>
+      <div class="result-big">US$0.20</div>
+      <div class="result-sub">About that, to describe more than 800 Learner Guide images, so the tutor can show the right diagram and hold back the ones that are assessment questions.</div>
+    </div>
+    <div class="result-card">
+      <h3>Reworded questions</h3>
+      <div class="result-big">Caught</div>
+      <div class="result-sub">Assessment questions are recognised even when reworded, and learners get a passage to work from instead of the answer.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLE -->
+<section class="role" id="role">
+  <div class="section-tag">My Role</div>
+  <h2>AI, security and infrastructure.</h2>
+  <p class="section-intro">Delivered under a service level agreement with one other developer, who leads the learning website. I own the AI hub, security and infrastructure, and built the marking and assessment features on the website.</p>
+  <div class="role-grid">
+    <div class="role-card">
+      <div class="role-tag">AI</div>
+      <h3>The tutor and its guardrails</h3>
+      <ul>
+        <li>Retrieval tutor on Claude</li>
+        <li>Assessment-integrity layer</li>
+        <li>Stored answers and image catalogue</li>
+        <li>AI-drafted module tests</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <div class="role-tag">Platform</div>
+      <h3>Hub and facilitator tools</h3>
+      <ul>
+        <li>Document ingestion pipeline</li>
+        <li>Staff hub and course management</li>
+        <li>Marking, tests and quizzes</li>
+        <li>Practical and workplace sign-off</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <div class="role-tag">Infrastructure</div>
+      <h3>Running it safely</h3>
+      <ul>
+        <li>Docker deployment and launcher</li>
+        <li>Remote access for testers</li>
+        <li>Live traffic and health monitoring</li>
+        <li>Hosting specification for the client</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="index.html" class="footer-logo">EDUPOWER AI<span>.</span></a>
+  <p>Built for EduPower Skills Academy. Course material and learner data are the academy's and stay private: this page describes the engineering only.</p>
+  <a href="index.html" class="back">← Back to portfolio</a>
+</footer>
+
+</body>
+</html>

@@ -18,8 +18,10 @@
     --text-dim: #3a3633;
     --accent-sentinel: #c8a96e;
     --accent-moment: #7fb3c8;
+    --accent-edu: #8cc4a0;
     --accent-glow-sentinel: rgba(200, 169, 110, 0.08);
     --accent-glow-moment: rgba(127, 179, 200, 0.08);
+    --accent-glow-edu: rgba(140, 196, 160, 0.08);
     --mono: 'DM Mono', monospace;
     --display: 'Syne', sans-serif;
   }
@@ -279,6 +281,7 @@
 
   .project-card.sentinel::before { background: var(--accent-glow-sentinel); }
   .project-card.moment::before { background: var(--accent-glow-moment); }
+  .project-card.edu::before { background: var(--accent-glow-edu); }
   .project-card:hover::before { opacity: 1; }
 
   .project-card:last-child { border-bottom: 1px solid var(--border); }
@@ -303,6 +306,7 @@
 
   .project-card.sentinel .project-category { color: var(--accent-sentinel); }
   .project-card.moment .project-category { color: var(--accent-moment); }
+  .project-card.edu .project-category { color: var(--accent-edu); }
 
   .project-title {
     font-size: clamp(2rem, 3.5vw, 3rem);
@@ -351,6 +355,12 @@
     border: 1px solid var(--border);
   }
 
+  .status-live {
+    background: rgba(140, 196, 160, 0.06);
+    color: var(--accent-edu);
+    border: 1px solid rgba(140, 196, 160, 0.3);
+  }
+
   .project-link {
     font-family: var(--mono);
     font-size: 0.6rem;
@@ -369,6 +379,7 @@
 
   .project-card.sentinel .project-link:hover { color: var(--accent-sentinel); border-color: var(--accent-sentinel); }
   .project-card.moment .project-link:hover { color: var(--accent-moment); border-color: var(--accent-moment); }
+  .project-card.edu .project-link:hover { color: var(--accent-edu); border-color: var(--accent-edu); }
 
   .project-tags {
     display: flex;
@@ -396,6 +407,12 @@
     background: rgba(127, 179, 200, 0.06);
     color: var(--accent-moment);
     border: 1px solid rgba(127, 179, 200, 0.2);
+  }
+
+  .project-card.edu .project-tag {
+    background: rgba(140, 196, 160, 0.06);
+    color: var(--accent-edu);
+    border: 1px solid rgba(140, 196, 160, 0.2);
   }
 
   /* ─── EXPANDED DETAIL ─── */
@@ -621,7 +638,7 @@
     .nav-links { gap: 1.5rem; }
     .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; }
     .hero-left { padding-right: 0; margin-bottom: 3rem; }
-    .hero-right { padding-left: 0; border-left: none; border-top: 1px solid var(--border); padding-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); }
+    .hero-right { padding-left: 0; border-left: none; border-top: 1px solid var(--border); padding-top: 2rem; display: grid; grid-template-columns: repeat(2, 1fr); }
     .hero-stat { border-bottom: none; padding: 1rem 0; }
     .project-card { grid-template-columns: 1fr; padding: 2rem 0; gap: 1.5rem; }
     .project-meta { align-items: flex-start; flex-direction: row; }
@@ -684,6 +701,7 @@
       Building distributed intelligence systems at the intersection of urban infrastructure, AI, and real-time data. Focused on problems where the answer hasn't been shipped yet.
     </p>
     <div class="hero-tags">
+      <span class="tag">Applied AI</span>
       <span class="tag">Distributed Systems</span>
       <span class="tag">Edge AI</span>
       <span class="tag">P2P Networks</span>
@@ -692,6 +710,10 @@
   </div>
 
   <div class="hero-right">
+    <div class="hero-stat">
+      <div class="stat-num">1</div>
+      <div class="stat-label">AI Platform in Client Testing</div>
+    </div>
     <div class="hero-stat">
       <div class="stat-num">2</div>
       <div class="stat-label">Ventures in Development</div>
@@ -716,9 +738,75 @@
 
   <div class="projects-grid">
 
+    <!-- EDUPOWER -->
+    <div class="project-card edu reveal" onclick="toggleExpand('edu-expand', this)">
+      <div class="project-index">01</div>
+
+      <div class="project-main">
+        <div class="project-category">EdTech · Applied AI · Client Work</div>
+        <h2 class="project-title">EduPower</h2>
+        <p class="project-subtitle">AI Tutor and Digital Learning Platform for EduPower Skills Academy</p>
+        <p class="project-description">
+          An AI tutor and learning platform for QCTO occupational programmes, built under a service level agreement with one other developer. I own the AI hub, security and infrastructure. The tutor answers from the course's own Learner Guides and guides learners Socratically: it never hands out answers, and it recognises assessment questions even when they are reworded. Facilitators mark work, build tests and sign off practical modules on the same platform.
+        </p>
+        <div class="project-tags">
+          <span class="project-tag">Claude API</span>
+          <span class="project-tag">RAG</span>
+          <span class="project-tag">FastAPI</span>
+          <span class="project-tag">Next.js</span>
+          <span class="project-tag">React</span>
+          <span class="project-tag">PostgreSQL · pgvector</span>
+          <span class="project-tag">Docker</span>
+          <span class="project-tag">POPIA</span>
+        </div>
+
+        <div class="project-expand" id="edu-expand">
+          <div class="expand-grid">
+            <div class="expand-block">
+              <div class="expand-label">AI Hub</div>
+              <ul class="expand-list">
+                <li>FastAPI AI service with a background worker, a Next.js staff hub and PostgreSQL / pgvector, all on Docker Compose</li>
+                <li>Tutor bots on Claude with retrieval over the Learner Guides; embeddings computed locally so course and learner data stay on our side</li>
+                <li>Ingestion pipeline parses Word and PDF guides, workbooks and memos without AI; a position-aware PDF reader recovers 267 of 267 memo answers exactly</li>
+              </ul>
+            </div>
+            <div class="expand-block">
+              <div class="expand-label">Assessment Integrity</div>
+              <ul class="expand-list">
+                <li>Input guard matches questions, even reworded ones, against question banks built from past papers</li>
+                <li>Matches get a comprehension-style passage instead of the answer; memos never reach the model</li>
+                <li>Answer-leak detection and core rules that staff settings can't override</li>
+                <li>Stored answers and an 800-image visual catalogue cut AI cost without making the tutor leaner</li>
+              </ul>
+            </div>
+            <div class="expand-block">
+              <div class="expand-label">Platform &amp; Operations</div>
+              <ul class="expand-list">
+                <li>Workbook marking, timed tests in seven question types, AI-drafted module tests that facilitators approve</li>
+                <li>Practical and workplace hand-ins with Competent / Not yet competent sign-off</li>
+                <li>One-click launcher, Cloudflare tunnel for testers, live traffic and health monitoring</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="click-hint">
+          <span>View Technical Detail</span>
+          <span class="click-hint-arrow">↓</span>
+        </div>
+      </div>
+
+      <div class="project-meta">
+        <span class="project-status status-live">In Client Testing</span>
+        <a href="edupower.html" class="project-link" onclick="event.stopPropagation()">
+          Full Case Study →
+        </a>
+      </div>
+    </div>
+
     <!-- SENTINEL -->
     <div class="project-card sentinel reveal" onclick="toggleExpand('sentinel-expand', this)">
-      <div class="project-index">01</div>
+      <div class="project-index">02</div>
 
       <div class="project-main">
         <div class="project-category">Urban Infrastructure · AI · IoT</div>
@@ -751,8 +839,6 @@
             <div class="expand-block">
               <div class="expand-label">Intelligence Layer</div>
               <ul class="expand-list">
-                <li>Fatigue Index: live sprint counts, distance, recovery windows per player/vehicle</li>
-                <li>Momentum Index: possession %, territory, shot conversion tracking</li>
                 <li>Seasonal adaptation: holiday surges, school-term patterns, event-based load prediction</li>
                 <li>Emergency preemption: signed tokens clear corridor node-by-node without central coordination</li>
               </ul>
@@ -785,7 +871,7 @@
 
     <!-- MOMENT MARKETS -->
     <div class="project-card moment reveal" onclick="toggleExpand('moment-expand', this)">
-      <div class="project-index">02</div>
+      <div class="project-index">03</div>
 
       <div class="project-main">
         <div class="project-category">Sports Tech · Betting · Product Design</div>
@@ -871,6 +957,9 @@
         Both Sentinel and Moment Markets share a thesis: existing infrastructure is underutilised. Traffic lights don't talk to each other. Streaming viewers don't bet. The opportunity isn't in building something new from scratch — it's in adding intelligence to what already exists.
       </p>
       <p>
+        EduPower applies the same habit to learning. Instead of building a chatbot that answers everything, it adds a tutor to the course material a training provider already has, with guardrails that protect how learners are assessed.
+      </p>
+      <p>
         Currently pursuing a university collaboration to accelerate both ventures into pilot-stage deployment.
       </p>
 
@@ -881,7 +970,7 @@
         </div>
         <div class="discipline">
           <div class="discipline-name">AI & ML</div>
-          <div class="discipline-desc">Reinforcement learning, predictive modelling, edge inference, real-time optimization</div>
+          <div class="discipline-desc">LLM applications and guardrails, retrieval (RAG), reinforcement learning, predictive modelling, edge inference</div>
         </div>
         <div class="discipline">
           <div class="discipline-name">Product Strategy</div>
@@ -905,8 +994,8 @@
     </h2>
     <div class="contact-links">
       <a href="mailto:mckylearjoon20@gmail.com" class="contact-link">mckylearjoon20@gmail.com</a>
-      <a href="https://linkedin.com/in/mckyle-aaron-arjoon" class="contact-link" target="_blank">LinkedIn</a>
-      <a href="https://github.com/mckyle-arjoon" class="contact-link" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/mckyle-aaron-arjoon-771033236/" class="contact-link" target="_blank">LinkedIn</a>
+      <a href="https://github.com/mckyle-aaron" class="contact-link" target="_blank">GitHub</a>
     </div>
   </div>
 </section>
@@ -950,4 +1039,4 @@
   }
 </script>
 </body>
-</html>
+</html>
